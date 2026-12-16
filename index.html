@@ -132,6 +132,12 @@
   .links { display: flex; gap: 14px; flex-wrap: wrap; font-size: 14px; font-weight: 700; }
   .links a { color: var(--indigo); text-decoration: none; }
   .links a:hover { text-decoration: underline; }
+  .focus { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 22px; }
+  .focus button { font: inherit; font-size: 14px; font-weight: 700; padding: 8px 16px; border-radius: 99px; border: 1px solid var(--line); background: var(--surface); color: var(--muted); cursor: pointer; }
+  .focus button:hover { color: var(--ink); }
+  .focus button[aria-pressed="true"] { background: var(--indigo); border-color: var(--indigo); color: #fff; }
+  .no-js .focus { display: none; }
+  .proj[hidden] { display: none; }
 
   /* Process */
   .steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; margin-top: 36px; position: relative; }
@@ -382,10 +388,16 @@
     <div class="wrap">
       <p class="kicker">Selected work · 2026</p>
       <h2 class="title">Four founder products, built end to end.</h2>
-      <p class="sub">Each one owned from spec to production: product, front end, back end, DevOps and QA.</p>
+      <p class="sub" id="focus-sub">Each one owned from spec to production: product, front end, back end, DevOps and QA.</p>
+      <div class="focus" role="group" aria-label="Filter projects by focus">
+        <button type="button" data-focus="all" aria-pressed="true">All</button>
+        <button type="button" data-focus="frontend" aria-pressed="false">Front end</button>
+        <button type="button" data-focus="backend" aria-pressed="false">Back end</button>
+        <button type="button" data-focus="mobile" aria-pressed="false">Mobile</button>
+      </div>
       <div class="projects">
 
-        <article class="proj reveal">
+        <article class="proj reveal" data-tags="frontend backend mobile">
           <div class="art a1">
             <svg viewBox="0 0 320 180" width="320" role="img" aria-label="Illustration: a guest's phone sending a request to a staff smartwatch">
               <rect x="60" y="22" width="80" height="140" rx="16" fill="#0f172a" stroke="#818cf8" stroke-width="2"/>
@@ -415,7 +427,7 @@
           </div>
         </article>
 
-        <article class="proj reveal">
+        <article class="proj reveal" data-tags="frontend backend mobile">
           <div class="art a2">
             <svg viewBox="0 0 320 180" width="320" role="img" aria-label="Illustration: an event ticket with a QR code being scanned">
               <path d="M40 46 h200 a10 10 0 0 0 0 20 v48 a10 10 0 0 0 0 20 h-200 a10 10 0 0 0 0 -20 v-48 a10 10 0 0 0 0 -20 z" fill="#fff" transform="translate(10 0)"/>
@@ -432,16 +444,16 @@
             <div class="head"><h3>EventFlutter</h3><span class="meta">2,000+ commits · 10 repos</span></div>
             <p class="what">Event ticketing and vendor marketplace, live on the App Store.</p>
             <ul>
-              <li>Built and led the NestJS, MongoDB, RabbitMQ and Redis back end with web, admin and mobile teams; 260+ test files.</li>
+              <li>Built and led the NestJS, MongoDB, RabbitMQ and Redis back end (260+ test files), and built features across the web, admin and mobile apps while supervising those teams.</li>
               <li>Exactly-once money movement for payouts, escrow and checkout, with idempotency and switchable bank adapters.</li>
               <li>Offline QR ticket scanning with safe batch sync, 2FA admin sign-in, security hardening and a 10x scaling-readiness audit.</li>
             </ul>
             <div class="links"><a href="https://eventflutter.com/">eventflutter.com ↗</a><a href="https://apps.apple.com/ng/app/eventflutter/id6774887701">App Store ↗</a></div>
-            <div class="tags"><span class="tag">NestJS</span><span class="tag">MongoDB</span><span class="tag">RabbitMQ</span><span class="tag">Redis</span><span class="tag">Paystack</span><span class="tag">Flutterwave</span></div>
+            <div class="tags"><span class="tag">NestJS</span><span class="tag">MongoDB</span><span class="tag">RabbitMQ</span><span class="tag">Redis</span><span class="tag">React</span><span class="tag">Flutter</span><span class="tag">React Native</span><span class="tag">Paystack</span></div>
           </div>
         </article>
 
-        <article class="proj reveal">
+        <article class="proj reveal" data-tags="frontend backend">
           <div class="art a3">
             <svg viewBox="0 0 320 180" width="320" role="img" aria-label="Illustration: a tax dashboard with a calculator and a verified rule badge">
               <rect x="40" y="28" width="190" height="124" rx="12" fill="#fff"/>
@@ -468,13 +480,14 @@
             <ul>
               <li>Architected a Turborepo back end: a NestJS and PostgreSQL modular monolith (20 domain modules), an API-key-secured public gateway, and RabbitMQ workers; 350+ test files.</li>
               <li>A pure-function tax engine (PAYE, CIT, VAT, WHT) with versioned rules and property-based tests, so every figure traces to its rule version.</li>
+              <li>Built an AI QA runner: Claude Code drives Playwright to test each user story on the test site, then moves it to Done or Todo in Plane and files defects with screenshots.</li>
               <li>Encrypted sensitive identifiers at rest and redacted them from logs.</li>
             </ul>
-            <div class="tags"><span class="tag">Turborepo</span><span class="tag">NestJS</span><span class="tag">PostgreSQL</span><span class="tag">React 19</span><span class="tag">Nx</span><span class="tag">RabbitMQ</span></div>
+            <div class="tags"><span class="tag">Turborepo</span><span class="tag">NestJS</span><span class="tag">PostgreSQL</span><span class="tag">React 19</span><span class="tag">RabbitMQ</span><span class="tag">Playwright</span><span class="tag">Claude Code</span></div>
           </div>
         </article>
 
-        <article class="proj reveal">
+        <article class="proj reveal" data-tags="frontend mobile">
           <div class="art a4">
             <svg viewBox="0 0 320 180" width="320" role="img" aria-label="Illustration: a property management app showing a home and rent status">
               <rect x="110" y="16" width="100" height="160" rx="18" fill="#0f172a" stroke="#38bdf8" stroke-width="2"/>
@@ -619,6 +632,36 @@
       root.setAttribute('data-theme', next);
       try { localStorage.setItem(key, next); } catch (e) {}
     });
+  })();
+  // Project focus filter; shareable as #frontend, #backend or #mobile
+  (function () {
+    var subs = {
+      all: 'Each one owned from spec to production: product, front end, back end, DevOps and QA.',
+      frontend: 'Front-end focus: React, Next.js and TypeScript web apps, monorepo design systems, and React Native screens, with type checks and tests gating every merge.',
+      backend: 'Back-end focus: NestJS and Node.js APIs on PostgreSQL and MongoDB, queues and workers, payments with idempotency, and security hardening.',
+      mobile: 'Mobile focus: React Native and Expo apps for iOS, Android and smartwatches, plus Flutter features in a live ticketing app, shipped to the stores with over-the-air release channels.'
+    };
+    var buttons = document.querySelectorAll('.focus button');
+    var cards = document.querySelectorAll('.proj[data-tags]');
+    var sub = document.getElementById('focus-sub');
+    function apply(f) {
+      if (!subs[f]) f = 'all';
+      buttons.forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.focus === f)); });
+      cards.forEach(function (c) { c.hidden = f !== 'all' && c.dataset.tags.split(' ').indexOf(f) < 0; if (!c.hidden) c.classList.add('in'); });
+      sub.textContent = subs[f];
+      return f;
+    }
+    buttons.forEach(function (b) {
+      b.addEventListener('click', function () {
+        var f = apply(b.dataset.focus);
+        history.replaceState(null, '', f === 'all' ? location.pathname + location.search : '#' + f);
+      });
+    });
+    var h = location.hash.slice(1);
+    if (subs[h] && h !== 'all') {
+      apply(h);
+      document.getElementById('work').scrollIntoView();
+    }
   })();
 </script>
 </body>
